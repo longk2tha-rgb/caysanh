@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light;
+  --bg-top: #f7fbf2;
+  --bg-bottom: #dff1da;
+  --surface: rgba(255, 255, 255, 0.66);
+  --surface-border: rgba(255, 255, 255, 0.86);
+  --text: #1f4a2a;
+  --shadow: 0 30px 70px rgba(54, 102, 67, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(198, 239, 169, 0.84), transparent 22%),
+    radial-gradient(circle at 100% 10%, rgba(180, 227, 176, 0.44), transparent 22%),
+    radial-gradient(circle at 50% 100%, rgba(234, 245, 198, 0.55), transparent 30%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+}
+
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -8vh;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.poster-shell {
+  position: relative;
+  width: min(100%, 980px);
+  margin: 0;
+  padding: 20px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, var(--surface), rgba(255, 255, 255, 0.5));
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.poster-shell::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 22px;
+  border: 1px solid rgba(221, 239, 216, 0.92);
+  pointer-events: none;
+}
+
+.poster-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 110px);
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(74, 100, 59, 0.14);
+}
+
+.audio-status {
+  position: absolute;
+  left: 34px;
+  bottom: 34px;
+  max-width: min(70%, 420px);
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(245, 252, 229, 0.92);
+  border: 1px solid rgba(178, 211, 158, 0.78);
+  color: #336241;
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(86, 123, 79, 0.12);
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -8vh, 0);
+  }
+
+  to {
+    transform: translate3d(var(--drift), 110vh, 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .poster-shell {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-shell {
+    padding: 12px;
+  }
+
+  .poster-shell {
+    padding: 12px;
+    border-radius: 22px;
+  }
+
+  .poster-shell::before {
+    inset: 10px;
+    border-radius: 16px;
+  }
+
+  .poster-image {
+    max-height: calc(100vh - 64px);
+    border-radius: 14px;
+  }
+
+  .audio-status {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    max-width: none;
+    font-size: 0.84rem;
+    padding: 9px 14px;
+  }
+}

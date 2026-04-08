@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cây Sanh</title>
+  <meta name="description" content="Hiển thị hình ảnh Cây Sanh cùng âm thanh tự phát." />
+  <link rel="preload" as="image" href="./C%C3%A2y%20Sanh.png" />
+  <link rel="preload" as="audio" href="./AUDIO%20C%C3%A2y%20Sanh.MP3" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <figure class="poster-shell">
+      <img
+        class="poster-image"
+        src="./C%C3%A2y%20Sanh.png"
+        alt="Thông tin cơ bản về Cây Sanh"
+      />
+      <figcaption class="audio-status" id="audio-status">Đang khởi động âm thanh...</figcaption>
+    </figure>
+  </main>
+
+  <audio id="background-audio" autoplay playsinline preload="auto">
+    <source src="./AUDIO%20C%C3%A2y%20Sanh.MP3" type="audio/mpeg" />
+  </audio>
+
+  <script src="./script.js"></script>
+</body>
+</html>
